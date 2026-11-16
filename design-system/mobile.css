@@ -1,0 +1,18 @@
+.mobile-preview{width:min(390px,calc(100vw - 40px));min-height:500px;padding:24px;background:#050505;color:#fff;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;border:1px solid #383838;border-radius:24px}
+.mobile-preview h1,.mobile-preview h2,.mobile-preview h3,.mobile-preview p{margin:0}
+.mobile-preview h1{font-size:36px;line-height:1.08;letter-spacing:-1px}
+.mobile-preview h2{font-size:24px;line-height:1.15}
+.mobile-preview h3{font-size:16px}
+.mobile-muted{color:#999;font-size:13px}
+.mobile-stack{display:grid;gap:16px}
+.mobile-card{display:grid;gap:7px;background:#222;border:1px solid #383838;padding:17px;border-radius:14px}
+.mobile-card strong{font-size:17px}
+.mobile-card .mobile-muted{line-height:1.5}
+.mobile-button{display:block;width:100%;border:0;border-radius:999px;background:#fff;color:#050505;padding:14px 20px;text-align:center;font-weight:750}
+.mobile-chip{display:inline-block;padding:9px 15px;border-radius:999px;background:#222;color:#fff;font-size:13px;font-weight:650}
+.mobile-chip.active{background:#fff;color:#050505}
+.mobile-ticket{background:#fff;color:#050505;border-radius:18px;padding:19px;display:grid;gap:16px}
+.mobile-ticket .mobile-muted{color:#666}
+.mobile-qr{width:120px;height:120px;background:repeating-conic-gradient(#111 0 25%,#fff 0 50%) 0 0/16px 16px;border:7px solid #fff;outline:1px solid #ddd}
+.mobile-metric{padding:12px;background:#242424;border-radius:10px;display:grid;gap:5px;min-width:135px}
+.mobile-input{background:#222;border:1px solid #555;color:#fff;border-radius:9px;padding:12px;width:100%}

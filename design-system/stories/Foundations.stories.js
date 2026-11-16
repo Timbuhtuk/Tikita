@@ -1,0 +1,5 @@
+export default { title: 'Foundations / Brand' };
+
+export const Colors = () => `<div class="mobile-preview mobile-stack"><h2>Tikita colors</h2><p class="mobile-muted">Shared with the website and Android theme.</p><div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px">${[['Black','#050505'],['Charcoal','#1C1C1C'],['Gray','#383838'],['White','#FFFFFF'],['Muted','#999999']].map(([name,color])=>`<div style="background:${color};border:1px solid #666;min-height:90px;padding:12px;color:${name==='White'?'#050505':'#fff'}">${name}<br>${color}</div>`).join('')}</div></div>`;
+export const Typography = () => `<div class="mobile-preview mobile-stack"><h1>Go out?</h1><h2>Find your next night out.</h2><h3>Velvet Nights</h3><p class="mobile-muted">Bucharest · Control Club · 74 RON</p><small>DEMO PASS · LOCAL CHECK-IN ONLY</small></div>`;
+export const Logo = () => `<div class="mobile-preview mobile-stack"><img src="./assets/tikita-logo.svg" alt="Tikita" style="width:180px;filter:invert(1)"><p class="mobile-muted">Ticket mark and wordmark</p></div>`;

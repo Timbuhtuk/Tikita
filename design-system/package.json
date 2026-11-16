@@ -1,0 +1,14 @@
+{
+  "name": "tikita-design-system",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build"
+  },
+  "devDependencies": {
+    "@storybook/html-vite": "^9.1.21",
+    "storybook": "^9.1.21",
+    "vite": "^7.0.0"
+  }
+}
