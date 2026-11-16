@@ -11,6 +11,8 @@ Tikita has one Java backend and two clients with a shared `/api/v1` contract:
 
 The original SwiftUI prototype remains under `Tikita/` as a reference. The original `index.html` website prototype remains at the repository root; the organizer portal is the active web client. The API contract is in [`docs/API-v1.md`](docs/API-v1.md).
 
+Пошаговая методичка по запуску локально и для публичного демо: [`docs/launch-guide.md`](docs/launch-guide.md).
+
 ## Database and server
 
 The default server setup uses local accounts and `server/tikita.db` (SQLite, when started from `server/`). It does not need Supabase credentials. `TIKITA_DB_PATH` can point to another database file. The optional `supabase` profile connects the same Java API to project `kwmpiwtjormbwsdwvgyw` in Timbuhtuk's Org; today's public demo uses its isolated `tikita_demo` schema. The earlier project in the wrong organization (`lhweukzbzvsfgtybourg`) is paused and must not be used. See [`server/README.md`](server/README.md) for server options.

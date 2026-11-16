@@ -16,7 +16,7 @@ export async function eventEditorPage(container, { api, navigate, toast }, id) {
   container.innerHTML = `<div class="page-head"><div><span class="eyebrow">${event ? 'UPDATE YOUR LISTING' : 'A NEW NIGHT OUT'}</span><h1>${event ? 'Edit event' : 'Create an event'}</h1><p>Guests will see published event details in the mobile app.</p></div><div class="page-head-actions"><a class="secondary-button" href="#/events">← All events</a>${event ? `<a class="secondary-button" href="#/events/${encodeURIComponent(id)}/insights">View insights</a>` : ''}</div></div>
     <form id="event-form" class="surface-panel" novalidate>
       <h2>Poster</h2><div class="poster-preview" id="poster-preview">${poster ? `<img ${posterSourceAttributes(poster)} alt="Current event poster">` : 'Choose a JPEG or PNG poster'}</div>
-      <label class="upload-label">Upload or replace poster<input id="poster-input" name="poster" type="file" accept="image/jpeg,image/png"></label><p class="form-hint">JPEG or PNG, up to 750 KB. The event is saved first, then its poster is uploaded.</p>
+      <label class="upload-label"><span class="upload-button">Upload or replace poster</span><span class="upload-file-name" id="poster-file-name">No file selected</span><input id="poster-input" name="poster" type="file" accept="image/jpeg,image/png"></label><p class="form-hint">JPEG or PNG, up to 750 KB. The event is saved first, then its poster is uploaded.</p>
       <h2 style="margin-top:28px">Event details</h2><div class="form-grid">
         <label>Event name<input name="title" required maxlength="120" value="${escapeHtml(event?.title || '')}" placeholder="A night people will remember"></label>
         <label>Venue<input name="venue" required maxlength="120" value="${escapeHtml(event?.venue || '')}" placeholder="Venue name"></label>
@@ -32,16 +32,18 @@ export async function eventEditorPage(container, { api, navigate, toast }, id) {
     </form>`;
   const form = container.querySelector('#event-form');
   const fileInput = container.querySelector('#poster-input');
+  const fileName = container.querySelector('#poster-file-name');
   const error = container.querySelector('#event-error');
   let objectUrl;
   fileInput.addEventListener('change', () => {
     const file = fileInput.files?.[0];
-    if (objectUrl) URL.revokeObjectURL(objectUrl);
+    fileName.textContent = file?.name || 'No file selected';
     if (!file) return;
     if (!['image/jpeg', 'image/png'].includes(file.type) || file.size > 750_000) {
-      error.textContent = 'Choose a JPEG or PNG poster under 750 KB.'; error.hidden = false; fileInput.value = ''; return;
+      error.textContent = 'Choose a JPEG or PNG poster under 750 KB.'; error.hidden = false; fileInput.value = ''; fileName.textContent = 'No file selected'; return;
     }
     error.hidden = true;
+    if (objectUrl) URL.revokeObjectURL(objectUrl);
     objectUrl = URL.createObjectURL(file);
     const preview = container.querySelector('#poster-preview');
     preview.innerHTML = '';
@@ -50,7 +52,12 @@ export async function eventEditorPage(container, { api, navigate, toast }, id) {
   form.addEventListener('submit', async action => {
     action.preventDefault();
     error.hidden = true;
-    if (!form.reportValidity()) return;
+    if (!form.checkValidity()) {
+      error.textContent = 'Complete all required fields and check the permitted values.';
+      error.hidden = false;
+      form.querySelector(':invalid')?.focus();
+      return;
+    }
     const data = new FormData(form);
     const date = new Date(String(data.get('startsAt')));
     const priceRon = boundedInteger(data.get('priceRon'), 0, 1000);

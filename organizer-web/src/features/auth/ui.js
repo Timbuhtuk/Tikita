@@ -69,7 +69,12 @@ export function renderAuth(root, onAuthorized) {
   form.addEventListener('submit', async event => {
     event.preventDefault();
     error.hidden = true;
-    if (!form.reportValidity()) return;
+    if (!form.checkValidity()) {
+      error.textContent = signup ? 'Enter your name, a valid email and a password of at least 8 characters.' : 'Enter a valid email and password.';
+      error.hidden = false;
+      form.querySelector(':invalid')?.focus();
+      return;
+    }
     const button = root.querySelector('#auth-submit');
     button.disabled = true;
     button.textContent = signup ? 'Creating account…' : 'Signing in…';
